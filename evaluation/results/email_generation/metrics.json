@@ -1,0 +1,30 @@
+{
+  "total_samples": 10,
+  "successful_generations": 10,
+  "generation_success_rate": 1.0,
+  "offer_preservation_rate": 1.0,
+  "creator_name_accuracy": 1.0,
+  "brand_name_accuracy": 1.0,
+  "structure_completeness_rate": 1.0,
+  "call_to_action_rate": 1.0,
+  "contact_privacy_pass_rate": 1.0,
+  "grounded_personalization_count": 8,
+  "grounded_personalization_rate": 0.8,
+  "available_bio_personalization_rate": 0.8888888888888888,
+  "llm_personalization_rate": 0.8,
+  "deterministic_personalization_rate": 0.0,
+  "llm_selection_fallback_count": 0,
+  "evidence_grounding_rate": 1.0,
+  "evidence_usage_rate": 1.0,
+  "safe_empty_bio_handling_rate": 1.0,
+  "fallback_count": 2,
+  "fallback_rate": 0.2,
+  "automated_pass_rate": 1.0,
+  "personalization_method_distribution": {
+    "llm_topic_selection": 8,
+    "generic_fallback": 2
+  },
+  "average_latency_seconds": 3.1674700000000002,
+  "p95_latency_seconds": 6.6920549999999945,
+  "total_evaluation_seconds": 31.76
+}

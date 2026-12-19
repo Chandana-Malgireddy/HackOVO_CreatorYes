@@ -87,17 +87,18 @@ def send_email(file_path,confirmed=None):
     message.set_content(record["body"])
 
     # 5. Final human approval
-    print("\nDelivery mode: DEMO")
-    print("Creator:", record["creator"])
-    print("Actual recipient:", message["To"])
-    print("Subject:", message["Subject"])
     print("\nMessage:\n", record["body"])
 
-    confirmed = input(
-        "\nSend this email now? (yes/no): "
-    ).strip().lower()
+    print("Confirmation received:", confirmed)
 
-    if confirmed != "yes":
+    if confirmed is None:
+
+        confirmed = input(
+            "\nSend this email now? (yes/no): "
+        ).strip().lower() == "yes"
+
+    if confirmed is not True:
+
         print("Sending cancelled.")
         return
 
@@ -154,16 +155,7 @@ def send_email(file_path,confirmed=None):
             print("Check Gmail Sent before retrying.")
 
         print("SMTP error:", type(error).__name__)
-    if confirmed is None:
-
-        confirmed = input(
-        "\nSend this email now? (yes/no): "
-    ).strip().lower() == "yes"
-
-    if not confirmed:
-
-        print("Sending cancelled.")
-    return
+    
 
 if __name__ == "__main__":
 

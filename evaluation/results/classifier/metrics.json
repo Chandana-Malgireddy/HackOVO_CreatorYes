@@ -1,0 +1,69 @@
+{
+  "evaluation_date": "2026-12-18T23:05:22.025500",
+  "total_samples": 60,
+  "correct_predictions": 60,
+  "incorrect_predictions": 0,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "weighted_f1": 1.0,
+  "evidence_grounding_rate": 1.0,
+  "average_latency_seconds": 0.3604783333333333,
+  "median_latency_seconds": 0.0002,
+  "p95_latency_seconds": 3.4981699999999996,
+  "total_evaluation_seconds": 21.74,
+  "method_distribution": {
+    "rule_based": 54,
+    "llm": 6
+  },
+  "classification_report": {
+    "accepted": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "declined": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "counteroffer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "question": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "conditional_interest": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "unclear": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    }
+  }
+}

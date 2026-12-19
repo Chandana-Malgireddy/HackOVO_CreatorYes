@@ -1,0 +1,4 @@
+id,strategy,original_offer,reply,expected,predicted,correct,latency_seconds,classification_method,evidence,evidence_valid,original_amount,requested_amount,amount_difference,percentage_change,error
+22,hybrid,$800 for one Instagram Reel,Could we make the payment $850?,counteroffer,question,False,0.0002,rule_based,Could we make the payment $850?,True,800.0,,,,
+33,hybrid,$800 for one Instagram Reel,My manager would like more information about the campaign deadline.,question,unclear,False,4.0434,llm,My manager would like more information about the campaign deadline.,True,800.0,,,,
+28,hybrid,$800 for one Instagram Reel,Can we negotiate the Reel at $1500?,counteroffer,question,False,0.0002,rule_based,Can we negotiate the Reel at $1500?,True,800.0,,,,

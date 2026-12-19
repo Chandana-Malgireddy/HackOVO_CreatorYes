@@ -1,0 +1,8 @@
+id,original_offer,reply,expected_category,predicted_category,category_correct,expected_original,predicted_original,original_correct,expected_requested,predicted_requested,requested_correct,expected_difference,predicted_difference,difference_correct,expected_percentage,predicted_percentage,percentage_correct,numerical_correct,overall_correct,execution_ok,latency_seconds,error
+3,"$1,000 for one video","My rate is $1,500.",counteroffer,counteroffer,True,1000.0,1000.0,True,1500.0,,False,500.0,,False,50.0,,False,False,False,True,4.1257,
+5,$800 for one Reel,I can do it for $850.50.,counteroffer,counteroffer,True,800.0,800.0,True,850.5,,False,50.5,,False,6.31,,False,False,False,True,3.5891,
+9,$800 for one Reel,I would prefer compensation of $950.,counteroffer,counteroffer,True,800.0,800.0,True,950.0,,False,150.0,,False,18.75,,False,False,False,True,3.3713,
+10,$800 for one Reel,"Instead of $800, my rate is $1000.",counteroffer,counteroffer,True,800.0,800.0,True,1000.0,,False,200.0,,False,25.0,,False,False,False,True,3.7363,
+11,$800 for one Reel,"My normal rate is $1500, but I can offer $1200.",counteroffer,counteroffer,True,800.0,800.0,True,1200.0,,False,400.0,,False,50.0,,False,False,False,True,3.9625,
+12,$800 for one Reel,My rate ranges from $1000 to $1500.,counteroffer,counteroffer,True,800.0,800.0,True,,1000.0,False,,200.0,False,,25.0,False,False,False,True,3.924,
+19,Product gifting without cash compensation,My rate is $500.,counteroffer,counteroffer,True,,,True,500.0,,False,,,True,,,True,False,False,True,3.7601,

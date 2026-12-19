@@ -1,0 +1,84 @@
+{
+  "evaluation_date": "2026-12-19T10:16:23.714869",
+  "strategy": "llm_only",
+  "dataset": "creator_replies_holdout",
+  "random_seed": 42,
+  "total_samples": 60,
+  "correct_predictions": 59,
+  "incorrect_predictions": 1,
+  "accuracy": 0.9833333333333333,
+  "macro_f1": 0.9832915622389308,
+  "weighted_f1": 0.9832915622389307,
+  "evidence_grounding_rate": 1.0,
+  "average_latency_seconds": 4.043765,
+  "median_latency_seconds": 3.7866,
+  "p95_latency_seconds": 5.154749999999999,
+  "total_evaluation_seconds": 242.66,
+  "rule_based_count": 0,
+  "llm_success_count": 60,
+  "fallback_count": 0,
+  "error_count": 0,
+  "rule_based_coverage": 0.0,
+  "method_distribution": {
+    "llm": 60
+  },
+  "method_performance": {
+    "llm": {
+      "samples": 60,
+      "correct": 59,
+      "accuracy": 0.9833333333333333,
+      "average_latency_seconds": 4.043765
+    }
+  },
+  "classification_report": {
+    "accepted": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "declined": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "counteroffer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "question": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1-score": 0.9473684210526315,
+      "support": 10.0
+    },
+    "conditional_interest": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "unclear": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1-score": 0.9523809523809523,
+      "support": 10.0
+    },
+    "accuracy": 0.9833333333333333,
+    "macro avg": {
+      "precision": 0.9848484848484849,
+      "recall": 0.9833333333333334,
+      "f1-score": 0.9832915622389308,
+      "support": 60.0
+    },
+    "weighted avg": {
+      "precision": 0.9848484848484849,
+      "recall": 0.9833333333333333,
+      "f1-score": 0.9832915622389307,
+      "support": 60.0
+    }
+  }
+}

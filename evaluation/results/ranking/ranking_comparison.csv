@@ -1,0 +1,3 @@
+method,precision_at_5,strong_precision_at_5,ndcg_at_5,follower_constraint_satisfaction,latency_seconds
+keyword,0.96,0.2,0.7777289249894753,1.0,0.18356512000318617
+tfidf,0.9199999999999999,0.36,0.8700037347024786,1.0,0.20296390000730752

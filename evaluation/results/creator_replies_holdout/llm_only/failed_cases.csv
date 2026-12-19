@@ -1,0 +1,2 @@
+id,strategy,original_offer,reply,expected,predicted,correct,latency_seconds,classification_method,evidence,evidence_valid,original_amount,requested_amount,amount_difference,percentage_change,error
+33,llm_only,$800 for one Instagram Reel,My manager would like more information about the campaign deadline.,question,unclear,False,3.6731,llm,My manager would like more information about the campaign deadline.,True,800.0,,,,

@@ -1,0 +1,117 @@
+[
+  {
+    "campaign_id": "C01",
+    "prompt": "Find five beauty creators who focus on skincare routines and product reviews.",
+    "min_followers": 10000,
+    "max_followers": 100000,
+    "candidate_count": 24,
+    "retrieval_latency_seconds": 0.37757030001375824,
+    "ranking_latency_seconds": 0.07103030011057854,
+    "keyword_results": [
+      "C01_R08",
+      "C01_R05",
+      "C01_R07",
+      "C01_R04",
+      "C01_R03"
+    ],
+    "tfidf_results": [
+      "C01_R05",
+      "C01_R04",
+      "C01_R06",
+      "C01_R01",
+      "C01_R02"
+    ]
+  },
+  {
+    "campaign_id": "C02",
+    "prompt": "Find five fitness creators who focus on strength training and gym workout content.",
+    "min_followers": 10000,
+    "max_followers": 500000,
+    "candidate_count": 16,
+    "retrieval_latency_seconds": 0.24203399999532849,
+    "ranking_latency_seconds": 0.005819099955260754,
+    "keyword_results": [
+      "C02_R04",
+      "C02_R02",
+      "C02_R01",
+      "C02_R07",
+      "C02_R06"
+    ],
+    "tfidf_results": [
+      "C02_R06",
+      "C02_R04",
+      "C02_R02",
+      "C02_R05",
+      "C02_R03"
+    ]
+  },
+  {
+    "campaign_id": "C03",
+    "prompt": "Find five fashion creators who focus on outfit styling and affordable fashion.",
+    "min_followers": 10000,
+    "max_followers": 500000,
+    "candidate_count": 118,
+    "retrieval_latency_seconds": 0.11935079994145781,
+    "ranking_latency_seconds": 0.010816000052727759,
+    "keyword_results": [
+      "C03_R06",
+      "C03_R01",
+      "C03_R07",
+      "C03_R02",
+      "C03_R10"
+    ],
+    "tfidf_results": [
+      "C03_R03",
+      "C03_R09",
+      "C03_R08",
+      "C03_R05",
+      "C03_R04"
+    ]
+  },
+  {
+    "campaign_id": "C04",
+    "prompt": "Find five comedy creators who create relatable humorous videos and sketches.",
+    "min_followers": 10000,
+    "max_followers": 500000,
+    "candidate_count": 15,
+    "retrieval_latency_seconds": 0.09749790001660585,
+    "ranking_latency_seconds": 0.0037207999266684055,
+    "keyword_results": [
+      "C04_R06",
+      "C04_R01",
+      "C04_R03",
+      "C04_R05",
+      "C04_R02"
+    ],
+    "tfidf_results": [
+      "C04_R04",
+      "C04_R03",
+      "C04_R02",
+      "C04_R06",
+      "C04_R01"
+    ]
+  },
+  {
+    "campaign_id": "C05",
+    "prompt": "Find five beauty creators who specialize in makeup tutorials and bridal makeup.",
+    "min_followers": 5000,
+    "max_followers": 500000,
+    "candidate_count": 44,
+    "retrieval_latency_seconds": 0.08137260004878044,
+    "ranking_latency_seconds": 0.005607699975371361,
+    "keyword_results": [
+      "C05_R07",
+      "C05_R02",
+      "C05_R03",
+      "C05_R06",
+      "C05_R05"
+    ],
+    "tfidf_results": [
+      "C05_R02",
+      "C05_R08",
+      "C05_R01",
+      "C05_R07",
+      "C05_R04"
+    ]
+  }
+]

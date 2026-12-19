@@ -1,0 +1,16 @@
+{
+  "total_samples": 20,
+  "category_accuracy": 1.0,
+  "original_amount_accuracy": 1.0,
+  "requested_amount_accuracy": 1.0,
+  "explicit_price_accuracy": 1.0,
+  "safe_abstention_accuracy": 1.0,
+  "difference_accuracy": 1.0,
+  "percentage_accuracy": 1.0,
+  "overall_numerical_accuracy": 1.0,
+  "end_to_end_accuracy": 1.0,
+  "passed_samples": 20,
+  "failed_samples": 0,
+  "average_latency_seconds": 4.587935,
+  "total_evaluation_seconds": 91.86
+}

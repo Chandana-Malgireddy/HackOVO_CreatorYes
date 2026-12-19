@@ -1,0 +1,17 @@
+{
+  "total_samples": 10,
+  "successful_generations": 10,
+  "generation_success_rate": 1.0,
+  "offer_preservation_rate": 1.0,
+  "creator_name_accuracy": 1.0,
+  "brand_name_accuracy": 1.0,
+  "structure_completeness_rate": 1.0,
+  "call_to_action_rate": 1.0,
+  "contact_privacy_pass_rate": 1.0,
+  "fallback_count": 10,
+  "fallback_rate": 1.0,
+  "automated_pass_rate": 1.0,
+  "average_latency_seconds": 6.936370000000001,
+  "p95_latency_seconds": 14.472424999999987,
+  "total_evaluation_seconds": 69.43
+}

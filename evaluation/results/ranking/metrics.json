@@ -1,0 +1,21 @@
+{
+  "evaluated_campaigns": 5,
+  "total_annotations": 39,
+  "top_k": 5,
+  "method_results": {
+    "keyword": {
+      "precision_at_5": 0.96,
+      "strong_precision_at_5": 0.2,
+      "ndcg_at_5": 0.7777289249894753,
+      "follower_constraint_satisfaction": 1.0,
+      "latency_seconds": 0.18356512000318617
+    },
+    "tfidf": {
+      "precision_at_5": 0.9199999999999999,
+      "strong_precision_at_5": 0.36,
+      "ndcg_at_5": 0.8700037347024786,
+      "follower_constraint_satisfaction": 1.0,
+      "latency_seconds": 0.20296390000730752
+    }
+  }
+}

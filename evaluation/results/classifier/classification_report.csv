@@ -1,0 +1,10 @@
+,precision,recall,f1-score,support
+accepted,1.0,1.0,1.0,10.0
+declined,1.0,1.0,1.0,10.0
+counteroffer,1.0,1.0,1.0,10.0
+question,1.0,1.0,1.0,10.0
+conditional_interest,1.0,1.0,1.0,10.0
+unclear,1.0,1.0,1.0,10.0
+accuracy,1.0,1.0,1.0,1.0
+macro avg,1.0,1.0,1.0,60.0
+weighted avg,1.0,1.0,1.0,60.0
