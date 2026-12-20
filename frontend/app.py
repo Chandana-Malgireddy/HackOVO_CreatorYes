@@ -31,8 +31,8 @@ from agents.response_classifier import classify_reply
 # ==========================================
 
 st.set_page_config(
-    page_title="CreatorYes",
-    page_icon="✨",
+    page_title="CollabCue | Creator Partnership AI",
+    page_icon="🤝",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -52,25 +52,36 @@ st.markdown("""
 .hero {
     background: linear-gradient(
         120deg,
+        #4c1d95,
         #7c3aed,
-        #a855f7,
-        #ec4899
+        #9333ea
     );
-    padding: 32px;
-    border-radius: 20px;
+    padding: 36px;
+    border-radius: 24px;
     color: white;
     margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.15);
 }
 
 .hero h1 {
     color: white !important;
-    font-size: 42px;
+    font-size: 48px;
+    font-weight: 800;
     margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+
+.hero h2 {
+    color: #f3e8ff !important;
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 12px;
 }
 
 .hero p {
     color: #f5e9ff;
     font-size: 17px;
+    line-height: 1.6;
 }
 
 div[data-testid="stMetric"] {
@@ -78,10 +89,12 @@ div[data-testid="stMetric"] {
     border: 1px solid #ede9fe;
     border-radius: 16px;
     padding: 15px;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.05);
 }
 
 div.stButton > button {
     border-radius: 10px;
+    font-weight: 600;
 }
 
 [data-testid="stSidebar"] {
@@ -153,7 +166,6 @@ defaults = {
 for key, value in defaults.items():
 
     if key not in st.session_state:
-
         st.session_state[key] = value
 
 
@@ -239,9 +251,9 @@ def regenerate_outreach_draft(draft, feedback):
 
 with st.sidebar:
 
-    st.title("✨ CreatorYes")
+    st.title("🤝 CollabCue")
 
-    st.caption("Creator collaboration workspace")
+    st.caption("Your AI creator partnership copilot")
 
     st.divider()
 
@@ -249,9 +261,15 @@ with st.sidebar:
 
         total, contacts = database_stats()
 
-        st.metric("Creator profiles", f"{total:,}")
+        st.metric(
+            "Creator profiles",
+            f"{total:,}"
+        )
 
-        st.metric("Contact candidates", f"{contacts:,}")
+        st.metric(
+            "Contact candidates",
+            f"{contacts:,}"
+        )
 
     except sqlite3.Error:
 
@@ -261,7 +279,7 @@ with st.sidebar:
 
     st.success("Local AI workspace")
 
-    st.caption("Powered by Qwen3 and LangGraph")
+    st.caption("Find. Connect. Collaborate.")
 
     st.divider()
 
@@ -275,13 +293,15 @@ with st.sidebar:
 # HERO SECTION
 # ==========================================
 
+# ==========================================
+# HERO SECTION
+# ==========================================
+
 st.markdown("""
 <div class="hero">
-    <h1>Find your next creator partnership.</h1>
-    <p>
-        Discover relevant creators and start
-        meaningful brand collaborations.
-    </p>
+<h1>CollabCue</h1>
+<h2>Great partnerships start with the right cue.</h2>
+<p>Discover creators, personalize outreach, and turn conversations into collaborations.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -447,9 +467,9 @@ if result:
                         url
                     )
 
-        # ==========================================
+        # ==================================
         # 3. CREATOR SELECTION
-        # ==========================================
+        # ==================================
 
         st.divider()
 
@@ -609,6 +629,7 @@ if selected_creators:
                             ),
 
                             "status": "pending_review"
+
                         })
 
                     except Exception as error:
@@ -666,7 +687,7 @@ for draft in st.session_state.outreach_drafts:
         else "pending_review"
     )
 
-    # Apply regenerated content before creating widgets
+    # Apply regenerated content before widget creation
 
     revision = st.session_state.pop(
         f"regenerated_{draft_id}",
@@ -717,8 +738,6 @@ for draft in st.session_state.outreach_drafts:
 
         editable = status == "pending_review"
 
-        # Direct editing
-
         subject = st.text_input(
             "Subject",
             value=display_record["subject"],
@@ -734,9 +753,10 @@ for draft in st.session_state.outreach_drafts:
             disabled=not editable
         )
 
-        # ==========================================
-        # 6. HUMAN-IN-THE-LOOP REVIEW
-        # ==========================================
+
+        # ==================================
+        # 6. USER REVIEW
+        # ==================================
 
         if status == "pending_review":
 
@@ -785,6 +805,7 @@ for draft in st.session_state.outreach_drafts:
                     "❌ Reject",
                     key=f"reject_{draft_id}"
                 )
+
 
             # APPROVE DRAFT
 
@@ -843,6 +864,7 @@ for draft in st.session_state.outreach_drafts:
 
                     st.rerun()
 
+
             # REGENERATE DRAFT
 
             elif regenerate_clicked:
@@ -874,18 +896,25 @@ for draft in st.session_state.outreach_drafts:
                         f"{type(error).__name__}"
                     )
 
+
             # REJECT DRAFT
 
             elif reject_clicked:
 
                 record = {
+
                     **draft,
+
                     "subject": subject,
+
                     "body": body,
+
                     "status": "rejected",
+
                     "rejected_at": datetime.now(
                         timezone.utc
                     ).isoformat()
+
                 }
 
                 save_json_record(
@@ -895,9 +924,10 @@ for draft in st.session_state.outreach_drafts:
 
                 st.rerun()
 
-        # ==========================================
+
+        # ==================================
         # 7. SEND APPROVED EMAIL
-        # ==========================================
+        # ==================================
 
         elif status == "approved_draft":
 
@@ -907,12 +937,16 @@ for draft in st.session_state.outreach_drafts:
             )
 
             authorized_recipient = bool(
+
                 DEMO_RECIPIENT
+
                 and str(
                     saved_record.get("recipient") or ""
                 ).strip().lower()
                 == DEMO_RECIPIENT.lower()
+
                 and saved_record.get("delivery_mode") == "demo"
+
             )
 
             if not authorized_recipient:
@@ -989,9 +1023,10 @@ for draft in st.session_state.outreach_drafts:
 
                 st.rerun()
 
-        # ==========================================
+
+        # ==================================
         # 8. FINAL DRAFT STATUS
-        # ==========================================
+        # ==================================
 
         elif status == "rejected":
 
@@ -1028,15 +1063,12 @@ def load_sent_campaigns():
         record = read_json_record(path)
 
         if not record:
-
             continue
 
         if record.get("status") != "sent":
-
             continue
 
         if record.get("delivery_mode") != "demo":
-
             continue
 
         recipient = str(
@@ -1047,7 +1079,6 @@ def load_sent_campaigns():
             not DEMO_RECIPIENT
             or recipient != DEMO_RECIPIENT.lower()
         ):
-
             continue
 
         draft_id = record.get("draft_id")
@@ -1068,11 +1099,9 @@ def load_campaign_replies(sent_campaigns):
         record = read_json_record(path)
 
         if not record:
-
             continue
 
         if record.get("draft_id") not in sent_campaigns:
-
             continue
 
         replies.append((path, record))
@@ -1164,7 +1193,7 @@ if refresh_inbox:
 
 
 # ==========================================
-# 11. ANALYZE CREATOR REPLIES
+# 11. AUTOMATIC AI INTERPRETATION
 # ==========================================
 
 with col2:
@@ -1179,7 +1208,7 @@ with col2:
     )
 
 
-if analyze_pending:
+if analyze_pending or refresh_inbox:
 
     analyzed_count = 0
 
@@ -1221,9 +1250,10 @@ if analyze_pending:
         except Exception as error:
 
             st.error(
-                f"Classification failed: "
-                f"{type(error).__name__}"
+                f"Classification failed: {error}"
             )
+
+            st.exception(error)
 
     replies = load_campaign_replies(
         sent_campaigns
@@ -1239,30 +1269,44 @@ if analyze_pending:
 # ==========================================
 
 interpreted_replies = [
+
     record
+
     for _, record in replies
+
     if record.get("status") == "classified"
+
     and isinstance(
         record.get("interpretation"),
         dict
     )
+
 ]
 
 accepted_count = sum(
+
     record["interpretation"].get("category")
     == "accepted"
+
     for record in interpreted_replies
+
 )
 
 counteroffer_count = sum(
+
     record["interpretation"].get("category")
     == "counteroffer"
+
     for record in interpreted_replies
+
 )
 
 pending_count = sum(
+
     record.get("status") == "unclassified"
+
     for _, record in replies
+
 )
 
 col1, col2, col3, col4 = st.columns(4)
@@ -1305,9 +1349,13 @@ if sent_campaigns:
         for draft_id, campaign in sent_campaigns.items():
 
             related_replies = [
+
                 record
+
                 for _, record in replies
+
                 if record.get("draft_id") == draft_id
+
             ]
 
             with st.container(border=True):
@@ -1337,13 +1385,27 @@ if sent_campaigns:
 # ==========================================
 
 CATEGORY_LABELS = {
-    "accepted": "✅ Accepted",
-    "declined": "❌ Declined",
-    "counteroffer": "💰 Counteroffer",
-    "question": "❓ Question",
-    "conditional_interest": "🤝 Conditional interest",
-    "unclear": "⚠️ Needs clarification"
+
+    "accepted":
+        "✅ Accepted",
+
+    "declined":
+        "❌ Declined",
+
+    "counteroffer":
+        "💰 Counteroffer",
+
+    "question":
+        "❓ Question",
+
+    "conditional_interest":
+        "🤝 Conditional interest",
+
+    "unclear":
+        "⚠️ Needs clarification"
+
 }
+
 
 HUMAN_ACTIONS = {
 
@@ -1383,6 +1445,7 @@ HUMAN_ACTIONS = {
         "Request clarification",
         "Review later"
     ]
+
 }
 
 
@@ -1478,7 +1541,8 @@ for path, record in replies:
 
             st.info(category_label)
 
-        # Supporting evidence
+
+        # SUPPORTING EVIDENCE
 
         evidence = interpretation.get("evidence")
 
@@ -1492,12 +1556,13 @@ for path, record in replies:
 
             st.caption(
                 "No validated evidence is available. "
-                "Human review is required."
+                "User review is required."
             )
 
-        # ==========================================
+
+        # ==================================
         # 16. COUNTEROFFER ANALYSIS
-        # ==========================================
+        # ==================================
 
         if category == "counteroffer":
 
@@ -1522,24 +1587,39 @@ for path, record in replies:
             col1, col2, col3 = st.columns(3)
 
             col1.metric(
+
                 "Original offer",
+
                 f"${original:,.2f}"
+
                 if original is not None
+
                 else "Not specified"
+
             )
 
             col2.metric(
+
                 "Requested amount",
+
                 f"${requested:,.2f}"
+
                 if requested is not None
+
                 else "Not specified"
+
             )
 
             col3.metric(
+
                 "Proposed change",
+
                 f"${difference:+,.2f}"
+
                 if difference is not None
+
                 else "Not available"
+
             )
 
             if percentage is not None:
@@ -1563,9 +1643,10 @@ for path, record in replies:
                     "be established. Review manually."
                 )
 
-        # ==========================================
+
+        # ==================================
         # 17. RECOMMENDED ACTION
-        # ==========================================
+        # ==================================
 
         st.markdown("### Recommended next step")
 
@@ -1584,9 +1665,10 @@ for path, record in replies:
             )
         )
 
-        # ==========================================
-        # 18. HUMAN DECISION
-        # ==========================================
+
+        # ==================================
+        # 18. USER DECISION
+        # ==================================
 
         st.markdown("### Your decision")
 
@@ -1611,27 +1693,36 @@ for path, record in replies:
                 )
 
         available_actions = list(
+
             HUMAN_ACTIONS.get(
                 category,
                 HUMAN_ACTIONS["unclear"]
             )
+
         )
 
-        # Do not accept unresolved financial terms
+        # Prevent acceptance of unresolved pricing terms
 
         if (
+
             category == "counteroffer"
+
             and (
                 interpretation.get("ambiguous_price")
                 or interpretation.get("requested_amount")
                 is None
             )
+
         ):
 
             available_actions = [
+
                 action
+
                 for action in available_actions
+
                 if action != "Accept proposed terms"
+
             ]
 
         with st.form(
@@ -1676,11 +1767,15 @@ for path, record in replies:
             else:
 
                 record["human_decision"] = {
+
                     "action": action,
+
                     "notes": notes,
+
                     "reviewed_at": datetime.now(
                         timezone.utc
                     ).isoformat()
+
                 }
 
                 save_json_record(
